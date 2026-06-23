@@ -1,0 +1,1443 @@
+openapi: 3.0.3
+info:
+  title: RuralConX API (Firebase Functions)
+  description: API generada desde funciones Cloud Functions onCall.
+  version: 1.0.0
+servers:
+  - url: https://us-central1-YOUR_PROJECT.cloudfunctions.net
+    description: Firebase Cloud Functions URL
+paths:
+  /functions/createEvent:
+    post:
+      tags: [events]
+      summary: Crear evento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [city,startDate,endDate,name,spaceId,spaceName,street]
+                  properties:
+                    city:
+                      type: string
+                    startDate:
+                      type: integer
+                    endDate:
+                      type: integer
+                    description:
+                      type: string
+                    images:
+                      type: array
+                      items:
+                        type: string
+                    location:
+                      type: object
+                      properties:
+                        lat:
+                          type: number
+                        lng:
+                          type: number
+                    name:
+                      type: string
+                    spaceId:
+                      type: string
+                    spaceName:
+                      type: string
+                    street:
+                      type: string
+                    tags:
+                      type: array
+                      items:
+                        type: string
+      responses:
+        '200':
+          description: Evento creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  id:
+                    type: string
+  /functions/deleteEvent:
+    post:
+      tags: [events]
+      summary: Eliminar evento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+      responses:
+        '200':
+          description: Evento eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/getEvents:
+    post:
+      tags: [events]
+      summary: Obtener eventos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    limit:
+                      type: integer
+                    from:
+                      type: integer
+                    to:
+                      type: integer
+      responses:
+        '200':
+          description: Eventos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  events:
+                    type: array
+                    items:
+                      type: object
+  /functions/updateEvent:
+    post:
+      tags: [events]
+      summary: Actualizar evento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+                    city:
+                      type: string
+                    startDate:
+                      type: integer
+                    endDate:
+                      type: integer
+                    description:
+                      type: string
+                    images:
+                      type: array
+                      items:
+                        type: string
+                    location:
+                      type: object
+                      properties:
+                        lat:
+                          type: number
+                        lng:
+                          type: number
+                    name:
+                      type: string
+                    spaceId:
+                      type: string
+                    spaceName:
+                      type: string
+                    street:
+                      type: string
+                    tags:
+                      type: array
+                      items:
+                        type: string
+      responses:
+        '200':
+          description: Evento actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/createPaymentMethod:
+    post:
+      tags: [paymentMethods]
+      summary: Crear método de pago
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [stripeId]
+                  properties:
+                    stripeId:
+                      type: string
+                    type:
+                      type: string
+                    brand:
+                      type: string
+                    lastDigits:
+                      type: string
+                    expMonth:
+                      type: integer
+                    expYear:
+                      type: integer
+                    isDefault:
+                      type: boolean
+                    billingDetails:
+                      type: object
+                    status:
+                      type: string
+                    fingerprint:
+                      type: string
+      responses:
+        '200':
+          description: Método de pago creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  id:
+                    type: string
+  /functions/deletePaymentMethod:
+    post:
+      tags: [paymentMethods]
+      summary: Eliminar método de pago
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+      responses:
+        '200':
+          description: Método de pago eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/getPaymentMethod:
+    post:
+      tags: [paymentMethods]
+      summary: Obtener método de pago
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+      responses:
+        '200':
+          description: Método de pago
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  paymentMethod:
+                    type: object
+  /functions/getPaymentMethods:
+    post:
+      tags: [paymentMethods]
+      summary: Obtener métodos de pago del usuario
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Métodos de pago
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  paymentMethods:
+                    type: array
+                    items:
+                      type: object
+  /functions/updatePaymentMethod:
+    post:
+      tags: [paymentMethods]
+      summary: Actualizar método de pago
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+                    expMonth:
+                      type: integer
+                    expYear:
+                      type: integer
+                    billingDetails:
+                      type: object
+                    isDefault:
+                      type: boolean
+                    brand:
+                      type: string
+                    lastDigits:
+                      type: string
+                    status:
+                      type: string
+                    fingerprint:
+                      type: string
+      responses:
+        '200':
+          description: Método de pago actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/createPaymentIntent:
+    post:
+      tags: [payments]
+      summary: Crear PaymentIntent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,seatId,startDate,endDate]
+                  properties:
+                    spaceId:
+                      type: string
+                    seatId:
+                      type: string
+                    startDate:
+                      type: integer
+                    endDate:
+                      type: integer
+                    paymentMethodId:
+                      type: string
+      responses:
+        '200':
+          description: PaymentIntent creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  clientSecret:
+                    type: string
+                  total:
+                    type: number
+                  precioPorDia:
+                    type: number
+                  dias:
+                    type: integer
+  /functions/createReservation:
+    post:
+      tags: [reservations]
+      summary: Crear reserva
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [reservationDate,spaceId,spaceName,userName,seatId,date]
+                  properties:
+                    reservationDate:
+                      type: string
+                    spaceId:
+                      type: string
+                    spaceName:
+                      type: string
+                    userName:
+                      type: string
+                    seatId:
+                      type: string
+                    date:
+                      type: string
+      responses:
+        '200':
+          description: Reserva creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  success:
+                    type: boolean
+  /functions/deleteReservation:
+    post:
+      tags: [reservations]
+      summary: Eliminar reserva
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+      responses:
+        '200':
+          description: Reserva eliminada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+  /functions/getNextActiveReservation:
+    post:
+      tags: [reservations]
+      summary: Obtener próxima reserva activa
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    userId:
+                      type: string
+      responses:
+        '200':
+          description: Reserva próxima
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservation:
+                    type: object
+                    nullable: true
+                  message:
+                    type: string
+  /functions/getReservations:
+    post:
+      tags: [reservations]
+      summary: Obtener todas las reservas
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Lista de reservas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservations:
+                    type: array
+                    items:
+                      type: object
+  /functions/getSpaceReservations:
+    post:
+      tags: [reservations]
+      summary: Obtener reservas por espacio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId]
+                  properties:
+                    spaceId:
+                      type: string
+                    active:
+                      type: boolean
+      responses:
+        '200':
+          description: Reservas del espacio
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservations:
+                    type: array
+                    items:
+                      type: object
+  /functions/getUserReservations:
+    post:
+      tags: [reservations]
+      summary: Obtener reservas de usuario
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    userId:
+                      type: string
+                    active:
+                      type: boolean
+      responses:
+        '200':
+          description: Reservas del usuario
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reservations:
+                    type: array
+                    items:
+                      type: object
+  /functions/updateReservation:
+    post:
+      tags: [reservations]
+      summary: Actualizar reserva
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+                    reservationDate:
+                      type: string
+                    spaceName:
+                      type: string
+                    userName:
+                      type: string
+      responses:
+        '200':
+          description: Reserva actualizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+  /functions/createReview:
+    post:
+      tags: [reviews]
+      summary: Crear reseña
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,spaceName,username,description,rate]
+                  properties:
+                    spaceId:
+                      type: string
+                    spaceName:
+                      type: string
+                    username:
+                      type: string
+                    description:
+                      type: string
+                    rate:
+                      type: number
+      responses:
+        '200':
+          description: Reseña creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  id:
+                    type: string
+  /functions/deleteReview:
+    post:
+      tags: [reviews]
+      summary: Eliminar reseña
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+      responses:
+        '200':
+          description: Reseña eliminada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/getReviews:
+    post:
+      tags: [reviews]
+      summary: Obtener reseñas por espacio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId]
+                  properties:
+                    spaceId:
+                      type: string
+                    limit:
+                      type: integer
+      responses:
+        '200':
+          description: Reseñas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+  /functions/updateReview:
+    post:
+      tags: [reviews]
+      summary: Actualizar reseña
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+                    description:
+                      type: string
+                    rate:
+                      type: number
+                    username:
+                      type: string
+      responses:
+        '200':
+          description: Reseña actualizada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/confirmSeatHold:
+    post:
+      tags: [seats]
+      summary: Confirmar hold de asiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,seatId,date,reservationId]
+                  properties:
+                    spaceId:
+                      type: string
+                    seatId:
+                      type: string
+                    date:
+                      type: string
+                    reservationId:
+                      type: string
+                    userId:
+                      type: string
+      responses:
+        '200':
+          description: Confirmación de hold
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  spaceId:
+                    type: string
+                  seatId:
+                    type: string
+                  date:
+                    type: string
+                  reservationId:
+                    type: string
+  /functions/createSeat:
+    post:
+      tags: [seats]
+      summary: Crear asiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,amount,name,prices]
+                  properties:
+                    spaceId:
+                      type: string
+                    amount:
+                      type: number
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    image:
+                      type: string
+                    prices:
+                      type: object
+      responses:
+        '200':
+          description: Asiento creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+  /functions/deleteSeat:
+    post:
+      tags: [seats]
+      summary: Eliminar asiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id,spaceId]
+                  properties:
+                    id:
+                      type: string
+                    spaceId:
+                      type: string
+      responses:
+        '200':
+          description: Asiento eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/getSeats:
+    post:
+      tags: [seats]
+      summary: Listar asientos de un espacio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId]
+                  properties:
+                    spaceId:
+                      type: string
+      responses:
+        '200':
+          description: Asientos listados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  seats:
+                    type: array
+                    items:
+                      type: object
+  /functions/holdSeat:
+    post:
+      tags: [seats]
+      summary: Bloquear asiento (HOLD)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,seatId,date,expiresInSeconds]
+                  properties:
+                    spaceId:
+                      type: string
+                    seatId:
+                      type: string
+                    date:
+                      type: string
+                    expiresInSeconds:
+                      type: integer
+                    userId:
+                      type: string
+      responses:
+        '200':
+          description: Seat hold creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  spaceId:
+                    type: string
+                  seatId:
+                    type: string
+                  date:
+                    type: string
+  /functions/updateSeat:
+    post:
+      tags: [seats]
+      summary: Actualizar asiento
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id,spaceId]
+                  properties:
+                    id:
+                      type: string
+                    spaceId:
+                      type: string
+                    amount:
+                      type: number
+                    description:
+                      type: string
+                    image:
+                      type: string
+                    name:
+                      type: string
+                    price:
+                      type: number
+      responses:
+        '200':
+          description: Seat actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/createService:
+    post:
+      tags: [services]
+      summary: Crear servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,name,price,type]
+                  properties:
+                    spaceId:
+                      type: string
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    image:
+                      type: string
+                    price:
+                      type: number
+                    type:
+                      type: number
+      responses:
+        '200':
+          description: Servicio creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  id:
+                    type: string
+  /functions/deleteService:
+    post:
+      tags: [services]
+      summary: Eliminar servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,serviceId]
+                  properties:
+                    spaceId:
+                      type: string
+                    serviceId:
+                      type: string
+      responses:
+        '200':
+          description: Servicio eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/getService:
+    post:
+      tags: [services]
+      summary: Obtener servicios de espacio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId]
+                  properties:
+                    spaceId:
+                      type: string
+                    limit:
+                      type: integer
+      responses:
+        '200':
+          description: Servicios listados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+  /functions/updateService:
+    post:
+      tags: [services]
+      summary: Actualizar servicio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [spaceId,serviceId]
+                  properties:
+                    spaceId:
+                      type: string
+                    serviceId:
+                      type: string
+                    name:
+                      type: string
+                    description:
+                      type: string
+                    image:
+                      type: string
+                    price:
+                      type: number
+                    type:
+                      type: number
+      responses:
+        '200':
+          description: Servicio actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/createSpace:
+    post:
+      tags: [spaces]
+      summary: Crear espacio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [city,country,location,name,street]
+                  properties:
+                    city:
+                      type: string
+                    country:
+                      type: string
+                    description:
+                      type: string
+                    discounts:
+                      type: object
+                    facilities:
+                      type: array
+                      items:
+                        type: string
+                    images:
+                      type: array
+                      items:
+                        type: string
+                    location:
+                      type: object
+                      required: [latitude,longitude]
+                      properties:
+                        latitude:
+                          type: number
+                        longitude:
+                          type: number
+                    name:
+                      type: string
+                    openingHours:
+                      type: array
+                      items:
+                        type: string
+                    phone:
+                      type: string
+                    rate:
+                      type: number
+                    street:
+                      type: string
+                    type:
+                      type: number
+                    web:
+                      type: string
+                    zip:
+                      type: string
+                    minPrice:
+                      type: number
+      responses:
+        '200':
+          description: Espacio creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+  /functions/deleteSpace:
+    post:
+      tags: [spaces]
+      summary: Eliminar espacio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+      responses:
+        '200':
+          description: Espacio eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/getSpaces:
+    post:
+      tags: [spaces]
+      summary: Listar espacios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Lista de espacios
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  spaces:
+                    type: array
+                    items:
+                      type: object
+  /functions/searchSpaces:
+    post:
+      tags: [spaces]
+      summary: Buscar espacios
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [query]
+                  properties:
+                    query:
+                      type: string
+                    limit:
+                      type: integer
+      responses:
+        '200':
+          description: Espacios encontrados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  spaces:
+                    type: array
+                    items:
+                      type: object
+  /functions/updateSpace:
+    post:
+      tags: [spaces]
+      summary: Actualizar espacio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+                    city:
+                      type: string
+                    country:
+                      type: string
+                    description:
+                      type: string
+                    discounts:
+                      type: object
+                    facilities:
+                      type: array
+                      items:
+                        type: string
+                    images:
+                      type: array
+                      items:
+                        type: string
+                    location:
+                      type: object
+                      properties:
+                        latitude:
+                          type: number
+                        longitude:
+                          type: number
+                    name:
+                      type: string
+                    openingHours:
+                      type: array
+                      items:
+                        type: string
+                    phone:
+                      type: string
+                    rate:
+                      type: number
+                    street:
+                      type: string
+                    type:
+                      type: number
+                    web:
+                      type: string
+                    zip:
+                      type: string
+                    minPrice:
+                      type: number
+      responses:
+        '200':
+          description: Espacio actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/createUser:
+    post:
+      tags: [users]
+      summary: Crear usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [uid,email,name]
+                  properties:
+                    uid:
+                      type: string
+                    email:
+                      type: string
+                    name:
+                      type: string
+                    image:
+                      type: string
+                    location:
+                      type: string
+                    sector:
+                      type: string
+                    dateOfBirth:
+                      type: integer
+                    role:
+                      type: string
+      responses:
+        '200':
+          description: Usuario creado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  uid:
+                    type: string
+  /functions/deleteUser:
+    post:
+      tags: [users]
+      summary: Eliminar usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: string
+      responses:
+        '200':
+          description: Usuario eliminado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+  /functions/getUsers:
+    post:
+      tags: [users]
+      summary: Listar usuarios
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  properties:
+                    limit:
+                      type: integer
+      responses:
+        '200':
+          description: Usuarios listados
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  users:
+                    type: array
+                    items:
+                      type: object
+  /functions/updateUser:
+    post:
+      tags: [users]
+      summary: Actualizar usuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required: [uid]
+                  properties:
+                    uid:
+                      type: string
+                    email:
+                      type: string
+                    name:
+                      type: string
+                    image:
+                      type: string
+                    location:
+                      type: string
+                    sector:
+                      type: string
+                    dateOfBirth:
+                      type: integer
+                    role:
+                      type: string
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
